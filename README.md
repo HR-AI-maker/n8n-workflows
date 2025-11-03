@@ -1,99 +1,79 @@
-🧠 Workflow Name: Auto Lead Categorization Workflow
+# 🧠 Auto Lead Categorization Workflow
 
-This workflow is an automated lead categorization system built in n8n that integrates:
+An **automated lead categorization system** built in **n8n** that intelligently classifies new leads based on their price and updates Google Sheets automatically — no manual tagging needed.
 
-📊 Google Sheets — for lead data storage
+---
 
-⚙️ Conditional Logic (If Node) — for categorizing leads based on price
+## 🧩 Integrations Used
 
-🔄 Set & Update Nodes — for tagging leads and updating records automatically
+- 📊 **Google Sheets** – for lead data storage  
+- ⚙️ **Conditional Logic (If Node)** – for categorizing leads by price  
+- 🧱 **Set & Update Nodes** – for tagging and updating records  
+- 🔗 **Merge Nodes** – for combining workflow branches  
 
-🔗 Merge Nodes — for combining workflow branches
+This workflow acts like a **virtual assistant** for your sales team — automatically tagging leads as **High Priority** or **Medium/Low Priority** inside your Google Sheet.
 
-It acts as an AI-assisted workflow that automatically tags new leads as High-Priority or Medium/Low Priority and updates the Google Sheet without manual intervention.
+---
 
-⚙️ Node-by-Node Breakdown
-1️⃣ Google Sheets Trigger
+## ⚙️ Node-by-Node Breakdown
 
-Type: n8n-nodes-base.googleSheetsTrigger
-Purpose: Entry point of the workflow. Triggers whenever a new row is added in the leads spreadsheet.
+### 1️⃣ Google Sheets Trigger  
+**Type:** `n8n-nodes-base.googleSheetsTrigger`  
+**Role:** Entry point of the workflow. It triggers automatically whenever a new row (lead) is added to your Google Sheet.
 
-Example:
+💡 **Example:**  
+A new lead is added with Name, Email, Price, and Message → Workflow activates instantly.
 
-A new lead is added with Name, Email, Price, and Message → Workflow starts automatically
+---
 
-2️⃣ Categories by Price
+### 2️⃣ Categories by Price  
+**Type:** `n8n-nodes-base.if`  
+**Role:** Checks the lead’s **Price** to determine the priority level.
 
-Type: n8n-nodes-base.if
-Purpose: Conditional logic that evaluates the Price field of the lead.
+🧠 **Logic:**  
+- If `Price > 1000` → High Priority  
+- Else → Medium/Low Priority  
 
-Logic:
+---
 
-Price > 1000 → High-Priority
+### 3️⃣ High Priority Assignment  
+**Type:** `n8n-nodes-base.set`  
+**Role:** Assigns the **Category** field as `High-Priority` for high-value leads.  
 
-Price <= 1000 → Medium/Low Priority
+💡 **Example:**  
+`Price = 1200 → Category = High Priority`
 
-3️⃣ High-Priority Assignment
+---
 
-Type: n8n-nodes-base.set
-Purpose: Assigns the Category field as High-Priority for leads above 1000.
+### 4️⃣ Medium/Low Priority Assignment  
+**Type:** `n8n-nodes-base.set`  
+**Role:** Assigns the **Category** field as `Medium/Low Priority` for smaller deals.  
 
-Example:
+💡 **Example:**  
+`Price = 800 → Category = Medium/Low`
 
-Price = 1200 → Category automatically set to High-Priority
+---
 
-4️⃣ Medium/Low Priority Assignment
+### 5️⃣ Update Row in Google Sheets  
+**Type:** `n8n-nodes-base.googleSheets`  
+**Role:** Updates the lead record with the assigned category and maintains all other fields (Name, Email, Price, Message, Status).  
 
-Type: n8n-nodes-base.set
-Purpose: Assigns the Category field as Medium/Low for leads with price ≤ 1000.
+💡 **Example:**  
+`{ Name: John, Email: john@mail.com, Price: 1200 } → Category: High Priority`
 
-Example:
+---
 
-Price = 800 → Category automatically set to Medium/Low Priority
+### 6️⃣ Merge Nodes  
+**Type:** `n8n-nodes-base.merge`  
+**Role:** Combines both branches (High & Low Priority) back into one unified workflow stream.
 
-5️⃣ Update Row in Sheet
+---
 
-Type: n8n-nodes-base.googleSheets
-Purpose: Updates the lead row in Google Sheets with the assigned Category and maintains other details (Name, Email, Price, Message, Status).
+## 🔗 Workflow Logic Flow
 
-Example:
-
-Lead: {Name: John, Email: john@mail.com, Price: 1200}
-
-Category assigned automatically → Google Sheet updated
-
-6️⃣ Merge Nodes
-
-Type: n8n-nodes-base.merge
-Purpose: Combines multiple workflow paths (High-Priority & Medium/Low Priority) back into a single workflow branch to continue processing or logging.
-
-🔗 Workflow Logic Flow
+```text
 💬 Google Sheets Trigger
-      ↓
-🧠 Categories by Price
-     ├── High-Priority → Set Node → Update Row → Merge
+       ↓
+⚙️ Categories by Price
+     ├── High Priority → Set Node → Update Row → Merge
      └── Medium/Low Priority → Set Node → Update Row → Merge
-
-🚀 Key Benefits
-Feature	Benefit
-🧠 Automated Lead Categorization	No manual sorting needed — leads categorized instantly
-📊 Google Sheets Integration	Centralized access and real-time updates
-⚙️ Conditional Logic	Automatically applies rules based on Price
-🔄 Auto Row Update	Updates lead data in the sheet without manual work
-🧩 Merge Nodes	Combines workflow paths for smooth execution
-⚙️ No-Code Build	Entire workflow created visually in n8n
-💡 Real-World Use Cases
-
-Sales Team Efficiency: Automatically prioritize leads based on potential revenue
-
-CRM Automation: Tag and update leads without manual intervention
-
-Lead Management: Maintain organized sheets for better follow-up and reporting
-
-Scalable Automation: Can be extended with email notifications or Slack alerts
-
-🏁 Summary
-
-✅ What it does: Categorizes new leads automatically based on Price, updates Google Sheets with the assigned category, and maintains all other lead details.
-✅ How it helps: Saves time, prevents manual errors, and ensures leads are prioritized correctly.
-✅ Big Picture: A simple yet powerful no-code automation for lead management in sales workflows 🚀
